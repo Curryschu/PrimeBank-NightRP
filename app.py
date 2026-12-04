@@ -89,11 +89,13 @@ def dashboard():
             (session["user"],)
         ).fetchone()
 
-   return render_template(
-    "dashboard.html",
-    user=user,
-    is_admin=session.get("user") == os.environ.get("ADMIN_DISCORD_ID")
-)
+    is_admin = session.get("user") == os.environ.get("ADMIN_DISCORD_ID")
+
+    return render_template(
+        "dashboard.html",
+        user=user,
+        is_admin=is_admin
+    )
 
 @app.route("/logout")
 def logout():
