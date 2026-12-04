@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gold: #d4af37;
+    --gold-light: #f5d875;
+    --bg: #080808;
+    --card: #121212;
+    --text: #f5f5f5;
+    --muted: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.hero, .dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.navbar h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.navbar h2 span,
+.welcome h1 span,
+.hero-content h1 span {
+    color: var(--gold);
+}
+
+.navbar p, .tag {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero-content {
+    padding: 150px 0 130px;
+    max-width: 700px;
+}
+
+.hero-content .tag {
+    display: inline-block;
+    border: 1px solid #6d5920;
+    padding: 10px 15px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content p, .welcome p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #080808;
+    text-decoration: none;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+footer {
+    color: #666;
+    font-size: 12px;
+    border-top: 1px solid #222;
+    padding-top: 25px;
+}
+
+.welcome {
+    padding: 65px 0 35px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.balance-card, .transfer-card {
+    background: var(--card);
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.balance-card {
+    border-left: 4px solid var(--gold);
+}
+
+.balance-card p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.balance-card h2 {
+    font-size: 42px;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+.balance-card small {
+    color: var(--muted);
+}
+
+.transfer-card h2 {
+    margin-bottom: 10px;
+}
+
+.transfer-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    color: #ccc;
+    font-size: 13px;
+}
+
+input {
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 7px;
+    color: white;
+    padding: 15px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--gold);
+}
+
+.logout {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.notice {
+    background: #1b1710;
+    color: var(--gold-light);
+    border: 1px solid #59471c;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+    .hero, .dashboard {
+        padding: 25px 6%;
+    }
+
+    .hero-content {
+        padding: 110px 0;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .balance-card h2 {
+        font-size: 32px;
+    }
+}
