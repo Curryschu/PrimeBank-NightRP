@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | PrimeBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="dashboard">
+        <nav class="navbar">
+            <h2>PRIME<span>BANK</span></h2>
+            <a href="/dashboard" class="logout">Zurück</a>
+        </nav>
+
+        <section class="welcome">
+            <p class="tag">NIGHT RP ADMINISTRATION</p>
+            <h1>Admin <span>Panel</span></h1>
+            <p>Spielgeld verwalten und an Spieler vergeben</p>
+        </section>
+
+        <section class="transfer-card">
+            <h2>Spielgeld vergeben</h2>
+            <form method="POST">
+                <label>Spieler auswählen</label>
+                <select name="receiver" required>
+                    <option value="">Spieler auswählen</option>
+                    {% for user in users %}
+                    <option value="{{ user.discord_id }}">
+                        {{ user.username }} · {{ user.balance }} €
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Betrag</label>
+                <input type="number" name="amount" min="1" max="1000000000" placeholder="Betrag" required>
+
+                <button type="submit" class="btn">Spielgeld vergeben</button>
+            </form>
+        </section>
+
+        <section class="transfer-card">
+            <h2>Registrierte Spieler</h2>
+            {% for user in users %}
+            <div class="player-row">
+                <span>{{ user.username }}</span>
+                <strong>{{ "{:,}".format(user.balance).replace(",", ".") }} €</strong>
+            </div>
+            {% else %}
+            <p>Noch keine Spieler registriert</p>
+            {% endfor %}
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="notice">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+    </main>
+</body>
+</html>
