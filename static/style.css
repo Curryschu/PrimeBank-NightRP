@@ -202,3 +202,23 @@ input:focus {
         font-size: 32px;
     }
 }
+
+select {
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 7px;
+    color: white;
+    padding: 15px;
+    font-size: 15px;
+}
+
+.player-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.player-row strong {
+    color: var(--gold);
+}
