@@ -143,5 +143,52 @@ def transfer():
 
     return redirect(url_for("dashboard"))
 
+@app.route("/admin", methods=["GET", "POST"])
+def admin():
+    admin_id = os.environ.get("ADMIN_DISCORD_ID")
+
+    if not admin_id or session.get("user") != admin_id:
+        return "Kein Zugriff", 403
+
+    if request.method == "POST":
+        receiver = request.form.get("receiver", "").strip()
+
+        try:
+            amount = int(request.form.get("amount", "0"))
+        except ValueError:
+            amount = 0
+
+        if amount <= 0 or amount > 1000000000:
+            flash("Ungültiger Betrag")
+            return redirect(url_for("admin"))
+
+        with db() as con:
+            con.execute("BEGIN IMMEDIATE")
+
+            target = con.execute(
+                "SELECT discord_id FROM users WHERE discord_id = ?",
+                (receiver,)
+            ).fetchone()
+
+            if not target:
+                con.rollback()
+                flash("Spieler nicht gefunden")
+            else:
+                con.execute(
+                    "UPDATE users SET balance = balance + ? WHERE discord_id = ?",
+                    (amount, receiver)
+                )
+                con.commit()
+                flash("Spielgeld erfolgreich vergeben")
+
+        return redirect(url_for("admin"))
+
+    with db() as con:
+        users = con.execute(
+            "SELECT discord_id, username, balance FROM users ORDER BY username"
+        ).fetchall()
+
+    return render_template("admin.html", users=users)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
