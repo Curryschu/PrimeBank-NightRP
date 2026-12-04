@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PrimeBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="dashboard">
+        <nav class="navbar">
+            <h2>PRIME<span>BANK</span></h2>
+            <a href="/logout" class="logout">Abmelden</a>
+        </nav>
+
+        <section class="welcome">
+            <p class="tag">NIGHT RP BANKING</p>
+            <h1>Willkommen, <span>{{ user.username }}</span></h1>
+            <p>Dein persönlicher PrimeBank Bereich</p>
+        </section>
+
+        <section class="balance-card">
+            <p>DEIN GUTHABEN</p>
+            <h2>{{ "{:,}".format(user.balance).replace(",", ".") }} €</h2>
+            <small>Night RP Spielwährung · Kein echtes Geld</small>
+        </section>
+
+        <section class="transfer-card">
+            <h2>Überweisung</h2>
+            <p>Sende Spielgeld an einen anderen Night RP Spieler</p>
+
+            <form action="/transfer" method="POST">
+                <label>Discord Benutzer ID</label>
+                <input type="text" name="receiver" placeholder="Empfänger ID" required>
+
+                <label>Betrag</label>
+                <input type="number" name="amount" min="1" placeholder="Betrag" required>
+
+                <button type="submit" class="btn">Geld überweisen</button>
+            </form>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="notice">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </main>
+</body>
+</html>
