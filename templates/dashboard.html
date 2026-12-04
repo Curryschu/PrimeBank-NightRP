@@ -10,7 +10,12 @@
     <main class="dashboard">
         <nav class="navbar">
             <h2>PRIME<span>BANK</span></h2>
-            <a href="/logout" class="logout">Abmelden</a>
+            <div>
+    {% if session.get('user') == config.get('ADMIN_DISCORD_ID') %}
+        <a href="/admin" class="logout">Admin Panel</a>
+    {% endif %}
+    <a href="/logout" class="logout">Abmelden</a>
+</div>
         </nav>
 
         <section class="welcome">
