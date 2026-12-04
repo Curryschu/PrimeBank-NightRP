@@ -79,6 +79,7 @@ def callback():
     return redirect(url_for("dashboard"))
 
 @app.route("/dashboard")
+@app.route("/dashboard")
 def dashboard():
     if "user" not in session:
         return redirect(url_for("index"))
@@ -88,9 +89,10 @@ def dashboard():
             "SELECT * FROM users WHERE discord_id = ?",
             (session["user"],)
         ).fetchone()
-        if user is None:
-    session.clear()
-    return redirect(url_for("index"))
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("index"))
 
     is_admin = session.get("user") == os.environ.get("ADMIN_DISCORD_ID")
 
