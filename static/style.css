@@ -1,224 +1,313 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --gold: #d4af37;
-    --gold-light: #f5d875;
-    --bg: #080808;
-    --card: #121212;
-    --text: #f5f5f5;
-    --muted: #999;
+  color-scheme: dark;
+  --bg: #090909;
+  --panel: #121212;
+  --gold: #d7b45a;
+  --gold2: #f0d58b;
+  --text: #f5f2e9;
+  --muted: #9c988e;
+  --border: rgba(215,180,90,.22);
+  --danger: #e27b72;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #211c10 0, var(--bg) 42%);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
 }
 
-.hero, .dashboard {
-    max-width: 1200px;
-    margin: auto;
-    padding: 35px 7%;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 0;
+.topbar {
+  height: 72px;
+  padding: 0 max(5vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,8,8,.88);
 }
 
-.navbar h2 {
-    font-size: 23px;
-    letter-spacing: 2px;
+.brand {
+  font: 700 22px 'Space Grotesk', sans-serif;
+  letter-spacing: 2px;
 }
 
-.navbar h2 span,
-.welcome h1 span,
-.hero-content h1 span {
-    color: var(--gold);
+.brand span,
+h1 span {
+  color: var(--gold);
 }
 
-.navbar p, .tag {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 700;
+.top-actions,
+.head-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.hero-content {
-    padding: 150px 0 130px;
-    max-width: 700px;
+.user-tag {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.hero-content .tag {
-    display: inline-block;
-    border: 1px solid #6d5920;
-    padding: 10px 15px;
-    border-radius: 30px;
-    margin-bottom: 25px;
+.shell {
+  width: min(940px, calc(100% - 36px));
+  margin: 44px auto 80px;
 }
 
-.hero-content h1 {
-    font-size: clamp(42px, 7vw, 76px);
-    line-height: 1.1;
-    margin-bottom: 25px;
+.panel,
+.balance-card {
+  background: linear-gradient(145deg, rgba(25,25,25,.98), rgba(13,13,13,.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  margin: 20px 0;
+  box-shadow: 0 18px 50px rgba(0,0,0,.2);
 }
 
-.hero-content p, .welcome p {
-    color: var(--muted);
-    line-height: 1.7;
+.hero {
+  padding: clamp(30px, 7vw, 68px);
+  margin-top: 8vh;
 }
 
-.btn {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold));
-    color: #080808;
-    text-decoration: none;
-    border: none;
-    padding: 15px 25px;
-    border-radius: 7px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: 25px;
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
 }
 
-.btn:hover {
-    filter: brightness(1.12);
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', sans-serif;
 }
 
-footer {
-    color: #666;
-    font-size: 12px;
-    border-top: 1px solid #222;
-    padding-top: 25px;
+h1 {
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.05;
+  margin: 12px 0;
 }
 
-.welcome {
-    padding: 65px 0 35px;
+h2 {
+  font-size: 21px;
+  margin: 0 0 20px;
 }
 
-.welcome h1 {
-    font-size: 36px;
-    margin: 15px 0;
+h3 {
+  font-size: 16px;
+  margin: 28px 0 10px;
 }
 
-.balance-card, .transfer-card {
-    background: var(--card);
-    border: 1px solid #292929;
-    border-radius: 14px;
-    padding: 30px;
-    margin-bottom: 25px;
+p {
+  color: #c4c0b7;
+  line-height: 1.6;
+}
+
+.muted,
+small,
+.fineprint {
+  color: var(--muted);
+}
+
+.fineprint {
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  padding: 0 18px;
+  background: var(--gold);
+  color: #17130a;
+  font: 700 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--gold2);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--gold2);
+}
+
+.button-danger {
+  background: transparent;
+  border-color: rgba(226,123,114,.5);
+  color: var(--danger);
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.page-head h1 {
+  font-size: clamp(30px, 5vw, 42px);
 }
 
 .balance-card {
-    border-left: 4px solid var(--gold);
+  background: linear-gradient(120deg, #302714, #15120c 75%);
 }
 
-.balance-card p {
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 2px;
+.balance {
+  font: 700 clamp(34px, 7vw, 52px) 'Space Grotesk', sans-serif;
+  margin: 10px 0;
 }
 
-.balance-card h2 {
-    font-size: 42px;
-    color: var(--gold);
-    margin: 15px 0;
+.balance small {
+  font: 500 14px 'DM Sans', sans-serif;
 }
 
-.balance-card small {
-    color: var(--muted);
+.account {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.transfer-card h2 {
-    margin-bottom: 10px;
-}
-
-.transfer-card p {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 label {
-    color: #ccc;
-    font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #d8d3c8;
+  font-size: 13px;
 }
 
-input {
-    background: #080808;
-    border: 1px solid #333;
-    border-radius: 7px;
-    color: white;
-    padding: 15px;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: var(--gold);
-}
-
-.logout {
-    color: var(--gold);
-    text-decoration: none;
-}
-
-.notice {
-    background: #1b1710;
-    color: var(--gold-light);
-    border: 1px solid #59471c;
-    padding: 15px;
-    border-radius: 7px;
-}
-
-@media (max-width: 600px) {
-    .hero, .dashboard {
-        padding: 25px 6%;
-    }
-
-    .hero-content {
-        padding: 110px 0;
-    }
-
-    .welcome h1 {
-        font-size: 27px;
-    }
-
-    .balance-card h2 {
-        font-size: 32px;
-    }
-}
-
+input,
 select {
-    background: #080808;
-    border: 1px solid #333;
-    border-radius: 7px;
-    color: white;
-    padding: 15px;
-    font-size: 15px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #39352c;
+  border-radius: 8px;
+  background: #090909;
+  color: var(--text);
+  font: inherit;
 }
 
-.player-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 16px 0;
-    border-bottom: 1px solid #292929;
+input:focus,
+select:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
 }
 
-.player-row strong {
-    color: var(--gold);
+.wide {
+  grid-column: 1 / -1;
+}
+
+.tx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.tx div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tx small {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tx b {
+  white-space: nowrap;
+}
+
+.positive {
+  color: #8ed3a0;
+}
+
+.negative {
+  color: #e28b82;
+}
+
+.messages {
+  display: grid;
+  gap: 8px;
+}
+
+.flash {
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: #242016;
+  border: 1px solid var(--border);
+}
+
+.flash.error {
+  border-color: rgba(226,123,114,.5);
+  color: #f0aaa3;
+}
+
+.flash.success {
+  color: #a8d9ad;
+}
+
+footer {
+  text-align: center;
+  color: #625e55;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 24px;
+}
+
+@media (max-width: 620px) {
+  .shell {
+    margin-top: 26px;
+  }
+
+  .panel,
+  .balance-card {
+    padding: 20px;
+  }
+
+  .page-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .topbar {
+    height: 64px;
+  }
 }
