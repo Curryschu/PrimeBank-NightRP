@@ -28,7 +28,7 @@ DISCORD_CLIENT_ID = os.environ.get("DISCORD_CLIENT_ID", "")
 DISCORD_CLIENT_SECRET = os.environ.get("DISCORD_CLIENT_SECRET", "")
 DISCORD_REDIRECT_URI = os.environ.get("DISCORD_REDIRECT_URI", "")
 OWNER_ID = os.environ.get("ADMIN_DISCORD_ID", "")
-CURRENCY = os.environ.get("CURRENCY_NAME", "Night-Dollar")
+CURRENCY = os.environ.get("CURRENCY_NAME", "€")
 
 app.config.update(
     SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "true").lower() == "true",
