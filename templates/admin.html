@@ -1,61 +1,166 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel | PrimeBank</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <main class="dashboard">
-        <nav class="navbar">
-            <h2>PRIME<span>BANK</span></h2>
-            <a href="/dashboard" class="logout">Zurück</a>
-        </nav>
 
-        <section class="welcome">
-            <p class="tag">NIGHT RP ADMINISTRATION</p>
-            <h1>Admin <span>Panel</span></h1>
-            <p>Spielgeld verwalten und an Spieler vergeben</p>
-        </section>
+{% extends "base.html" %}
+{% block title %}Verwaltung – PrimeBank{% endblock %}
+{% block content %}
 
-        <section class="transfer-card">
-            <h2>Spielgeld vergeben</h2>
-            <form method="POST">
-                <label>Spieler auswählen</label>
-                <select name="receiver" required>
-                    <option value="">Spieler auswählen</option>
-                    {% for user in users %}
-                    <option value="{{ user.discord_id }}">
-                        {{ user.username }} · {{ user.balance }} €
-                    </option>
-                    {% endfor %}
-                </select>
+<div class="page-head">
+  <div>
+    <div class="eyebrow">INTERNER BEREICH</div>
+    <h1>Bankverwaltung</h1>
+    <p class="muted">Spielgeld verwalten und an Spieler vergeben</p>
+  </div>
 
-                <label>Betrag</label>
-                <input type="number" name="amount" min="1" max="1000000000" placeholder="Betrag" required>
+  <a class="button button-ghost" href="{{ url_for('dashboard') }}">
+    ← Zurück
+  </a>
+</div>
 
-                <button type="submit" class="btn">Spielgeld vergeben</button>
-            </form>
-        </section>
+{% if is_owner %}
+<section class="panel">
+  <h2>Admin Verwaltung</h2>
 
-        <section class="transfer-card">
-            <h2>Registrierte Spieler</h2>
-            {% for user in users %}
-            <div class="player-row">
-                <span>{{ user.username }}</span>
-                <strong>{{ "{:,}".format(user.balance).replace(",", ".") }} €</strong>
-            </div>
-            {% else %}
-            <p>Noch keine Spieler registriert</p>
-            {% endfor %}
-        </section>
+  <p class="muted">
+    Nur du als Owner kannst weitere Admins hinzufügen oder entfernen
+  </p>
 
-        {% with messages = get_flashed_messages() %}
-            {% for message in messages %}
-                <p class="notice">{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
-    </main>
-</body>
-</html>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="add_admin">
+
+    <label class="wide">
+      Discord ID des Nutzers
+      <input
+        name="discord_id"
+        inputmode="numeric"
+        placeholder="Discord ID"
+        required
+      >
+    </label>
+
+    <button class="button wide" type="submit">
+      Admin hinzufügen →
+    </button>
+  </form>
+
+  <h3>Aktuelle Admins</h3>
+
+  <div class="tx">
+    <div>
+      <strong>Owner</strong>
+      <small>{{ owner_id }}</small>
+    </div>
+
+    <span class="muted">Unentfernbar</span>
+  </div>
+
+  {% for admin_user in admins %}
+    <div class="tx">
+      <div>
+        <strong>{{ admin_user.username }}</strong>
+        <small>{{ admin_user.discord_id }}</small>
+      </div>
+
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="action" value="remove_admin">
+        <input
+          type="hidden"
+          name="discord_id"
+          value="{{ admin_user.discord_id }}"
+        >
+
+        <button class="button button-danger" type="submit">
+          Entfernen
+        </button>
+      </form>
+    </div>
+  {% else %}
+    <p class="muted">Noch keine weiteren Admins.</p>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Geld zwischen Konten überweisen</h2>
+
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="action" value="transfer">
+
+    <label>
+      Absender Kontonummer
+      <input name="sender_account_no" required>
+    </label>
+
+    <label>
+      Empfänger Kontonummer
+      <input name="receiver_account_no" required>
+    </label>
+
+    <label>
+      Betrag
+      <input name="amount" type="number" min="1" step="1" required>
+    </label>
+
+    <label>
+      Verwendungszweck
+      <input name="note" maxlength="120">
+    </label>
+
+    <button class="button wide" type="submit">
+      Überweisung ausführen →
+    </button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Kontostand ändern</h2>
+
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+
+    <label>
+      Kontonummer
+      <input name="account_no" required>
+    </label>
+
+    <label>
+      Betrag
+      <input name="amount" type="number" min="1" step="1" required>
+    </label>
+
+    <label class="wide">
+      Aktion
+      <select name="action">
+        <option value="add">Gutschreiben</option>
+        <option value="remove">Abziehen</option>
+      </select>
+    </label>
+
+    <button class="button wide" type="submit">
+      Änderung speichern →
+    </button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Alle Konten</h2>
+
+  {% for u in users %}
+    <div class="tx">
+      <div>
+        <strong>{{ u.username }}</strong>
+        <small>{{ u.account_no }}</small>
+      </div>
+
+      <b>
+        {{ "{:,.0f}".format(u.balance).replace(",", ".") }}
+        {{ currency }}
+      </b>
+    </div>
+  {% else %}
+    <p class="muted">Noch keine Konten vorhanden.</p>
+  {% endfor %}
+</section>
+
+{% endblock %}
